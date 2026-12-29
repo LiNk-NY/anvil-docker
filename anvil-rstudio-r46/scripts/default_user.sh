@@ -8,7 +8,8 @@ if id -u "${DEFAULT_USER}" >/dev/null 2>&1; then
 else
     ## Need to configure non-root user for RStudio
     useradd -s /bin/bash -m "$DEFAULT_USER"
-    echo "${DEFAULT_USER}:${DEFAULT_USER}" | chpasswd
+    ## Disable password logins instead of setting a well-known default password
+    usermod -p '*' "${DEFAULT_USER}"
     usermod -a -G staff "${DEFAULT_USER}"
 
     ## Rocker's default RStudio settings, for better reproducibility
