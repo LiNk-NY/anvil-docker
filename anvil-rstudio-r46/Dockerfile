@@ -104,8 +104,6 @@ RUN Rscript -e "BiocManager::install(c('AnVIL', 'AnVILGCP'), Ncpus=2)"
 ## COPY scripts/install_llm_tools.sh /rocker_scripts/install_llm_tools.sh
 ## RUN /rocker_scripts/install_llm_tools.sh
 
-ENV PASSWORD="bioc"
-
 ENV RSTUDIO_HOME=/home/rstudio
 ENV RSTUDIO_USERSETTING /home/rstudio/.config/rstudio/rstudio-prefs.json
 EXPOSE 8001
